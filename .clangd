@@ -1,0 +1,24 @@
+CompileFlags:
+  # 1. Provide the Xtensa paths you remembered
+  Add:
+    - "-xc++"
+    - "-isystem"
+    - "/Users/ronniedelossantos/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0"
+    - "-isystem"
+    - "/Users/ronniedelossantos/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf"
+    - "-isystem"
+    - "/Users/ronniedelossantos/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include"
+    - "-isystem"
+    - "/Users/ronniedelossantos/.platformio/packages/toolchain-xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include"
+    # This prevents it from falling back to your Mac SDK
+    - "--target=xtensa-esp32s3-elf"
+    - "-D__xtensa__"
+
+  # 2. STRIP THE MAC CONFLICTS:
+  # We must remove the flags that make clangd try to use your Mac headers
+  Remove:
+    - "-isysroot*" # Stops it from looking at /Library/Developer/...
+    - "-mlongcalls" # Fixes the "Unknown argument"
+    - "-mdisable-hardware-atomics"
+    - "-fstrict-volatile-bitfields"
+    - "-fno-tree-switch-conversion"

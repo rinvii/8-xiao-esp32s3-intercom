@@ -1,0 +1,10 @@
+[project]
+name = "9-xiao-esp32s3-intercom"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "sounddevice>=0.5.3",
+]
